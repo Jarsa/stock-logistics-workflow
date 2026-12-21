@@ -153,6 +153,27 @@ class TestStockNoNegative(BaseCommon):
         with self.assertRaises(ValidationError):
             self.stock_picking_with_lot.button_validate()
 
+    def test_check_constrains_with_lot_translated(self):
+        """The blocking message is shown in the language of the user"""
+        self.env["res.lang"].sudo()._activate_lang("es_MX")
+        self.stock_picking_with_lot.action_confirm()
+        self.env["stock.move.line"].create(
+            {
+                "product_id": self.product_with_lot.id,
+                "quantity": 100.0,
+                "picking_id": self.stock_picking_with_lot.id,
+                "move_id": self.stock_move_with_lot.id,
+                "location_id": self.location_id.id,
+                "location_dest_id": self.location_dest_id.id,
+                "lot_id": self.lot1.id,
+            }
+        )
+        with self.assertRaisesRegex(
+            ValidationError,
+            r"No puede validar esta operación .* 'test_lot_product1' lote lot1",
+        ):
+            self.stock_picking_with_lot.with_context(lang="es_MX").button_validate()
+
     def test_true_allow_negative_stock_product(self):
         """Assert that negative stock levels are allowed when
         the allow_negative_stock is set active in the product"""
