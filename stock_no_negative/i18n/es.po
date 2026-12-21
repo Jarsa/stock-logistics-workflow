@@ -52,6 +52,22 @@ msgstr ""
 "esta ubicación."
 
 #. module: stock_no_negative
+#: model:ir.model.fields,field_description:stock_no_negative.field_product_category__display_name
+#: model:ir.model.fields,field_description:stock_no_negative.field_product_template__display_name
+#: model:ir.model.fields,field_description:stock_no_negative.field_stock_location__display_name
+#: model:ir.model.fields,field_description:stock_no_negative.field_stock_quant__display_name
+msgid "Display Name"
+msgstr "Nombre en pantalla"
+
+#. module: stock_no_negative
+#: model:ir.model.fields,field_description:stock_no_negative.field_product_category__id
+#: model:ir.model.fields,field_description:stock_no_negative.field_product_template__id
+#: model:ir.model.fields,field_description:stock_no_negative.field_stock_location__id
+#: model:ir.model.fields,field_description:stock_no_negative.field_stock_quant__id
+msgid "ID"
+msgstr "ID"
+
+#. module: stock_no_negative
 #: model:ir.model.fields,help:stock_no_negative.field_product_product__allow_negative_stock
 #: model:ir.model.fields,help:stock_no_negative.field_product_template__allow_negative_stock
 msgid ""
@@ -90,14 +106,14 @@ msgstr "Cants"
 #: code:addons/stock_no_negative/models/stock_quant.py:0
 msgid ""
 "You cannot validate this stock operation because the stock level of the "
-"product '{name}'{name_lot} would become negative ({q_quantity}) on the stock "
-"location '{complete_name}' and negative stock is not allowed for this "
-"product and/or location."
+"product '%(name)s' %(name_lot)s would become negative (%(q_quantity)s) on "
+"the stock location '%(complete_name)s' and negative stock is not allowed for"
+" this product and/or location."
 msgstr ""
 "No puede validar esta operación de stock porque el nivel de stock del "
-"producto '{name}'{name_lot} sería negativo ({q_quantity}) en la ubicación de "
-"stock '{complete_name}' y el stock negativo no está permitido para este "
-"producto y/o ubicación."
+"producto '%(name)s'%(name_lot)s sería negativo (%(q_quantity)s) en la "
+"ubicación de stock '%(complete_name)s' y el stock negativo no está permitido "
+"para este producto y/o ubicación."
 
 #~ msgid " lot {}"
 #~ msgstr " lote {}"
