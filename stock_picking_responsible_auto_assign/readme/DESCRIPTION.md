@@ -10,6 +10,14 @@ The work can also flow as a queue: with a maximum of pending transfers per
 user (e.g. one), a transfer beyond that limit waits unassigned and is handed
 out, most urgent first, when a user finishes one.
 
+A transfer that its user does not start in time does not block the queue: after
+a configurable number of working minutes it goes to another user of the pool, as
+soon as one is free. A transfer already started is never taken away; the
+supervisor can be notified instead.
+
+When several users have the same workload, the transfer goes to the one that
+finished less work during the day.
+
 Chained operations can be assigned together: when a pick transfer gets its
 responsible, the following pack transfer can get its own responsible at the
 same time, either balanced within the pack pool or copied from the pick.
