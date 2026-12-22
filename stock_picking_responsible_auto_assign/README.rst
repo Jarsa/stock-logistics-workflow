@@ -46,6 +46,14 @@ The work can also flow as a queue: with a maximum of pending transfers
 per user (e.g. one), a transfer beyond that limit waits unassigned and
 is handed out, most urgent first, when a user finishes one.
 
+A transfer that its user does not start in time does not block the
+queue: after a configurable number of working minutes it goes to another
+user of the pool, as soon as one is free. A transfer already started is
+never taken away; the supervisor can be notified instead.
+
+When several users have the same workload, the transfer goes to the one
+that finished less work during the day.
+
 Chained operations can be assigned together: when a pick transfer gets
 its responsible, the following pack transfer can get its own responsible
 at the same time, either balanced within the pack pool or copied from
@@ -66,13 +74,23 @@ Configuration
 3. Set *Max Pending Transfers per User* to hand out the transfers one
    (or a few) at a time: beyond that number a transfer waits unassigned
    until a user finishes one. Leave 0 to assign everything as soon as it
-   is ready.
+   is ready. With a maximum, two more limits are available, both in
+   working minutes of the *Warehouse Working Hours* (the ones of the
+   company by default; check their time zone):
+
+   - *Release Unstarted After (Minutes)*: time a user has to start a
+     transfer before it can be handed out to another one.
+   - *Notify Unfinished After (Minutes)*: time after which a transfer
+     started but not finished creates an activity for the *Notify To*
+     user.
+
 4. For a chained operation type (e.g. *Pack*) choose *Together with the
    previous operation*. Either set its own pool, or check *Same
    Responsible as Previous Operation* so the user that picks also packs.
 5. On a user form, *Preferences* tab, uncheck *Available for Picking
    Assignment* while the user is absent. The user is skipped until it is
-   checked again.
+   checked again, and the transfers not started yet are handed out to
+   the others.
 
 Usage
 =====
@@ -95,6 +113,23 @@ a responsible are the ready ones without responsible. They are handed
 out when a transfer is validated or cancelled, or when a user becomes
 available again.
 
+With *Release Unstarted After (Minutes)*, a scheduled action checks
+every 5 minutes the transfers that nobody started. If another user of
+the pool is free it receives the transfer; if everybody is busy it stays
+with its user, who can still start it, until somebody else finishes.
+Whoever finishes may get a more urgent transfer of the queue instead:
+then the released one goes back to its user. A partially reserved
+transfer, assigned by hand, is never released. The chained transfer
+(e.g. the pack) keeps its responsible, unless it is always the same
+user. The time starts again with every change of responsible. The
+optional columns *Responsible Since* and *Started by Responsible* of the
+list help to follow it.
+
+A transfer counts as started when it has a picked line. The barcode app
+saves the picked lines only on leaving or validating, so a module that
+depends on it can call ``_mark_responsible_started`` when the user opens
+the transfer.
+
 The transfer shows its *Progress* (picked lines over total lines) and is
 *In Progress* once the operator picked a line, e.g. by scanning it in
 the barcode app. The *In Progress* filter lists them.
@@ -102,7 +137,7 @@ the barcode app. The *In Progress* filter lists them.
 To redistribute the work, select the transfers in the list and run
 *Reassign Responsible*, or use the same action on the transfer form. It
 ignores the current responsible and picks the least loaded available
-user, but skips the transfers in progress: to take one away from its
+user, but skips the transfers already started: to take one away from its
 operator, change the responsible by hand.
 
 The field *Next Operation Responsible* on the transfer shows who is in

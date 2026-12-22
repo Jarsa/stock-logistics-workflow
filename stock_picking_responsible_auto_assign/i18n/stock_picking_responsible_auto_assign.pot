@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-27 22:36+0000\n"
-"PO-Revision-Date: 2026-10-27 22:36+0000\n"
+"POT-Creation-Date: 2026-12-22 21:24+0000\n"
+"PO-Revision-Date: 2026-12-22 21:24+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -21,6 +21,12 @@ msgstr ""
 msgid ""
 "%(pickings)s: already in progress, change the responsible by hand if you "
 "really want to take it away from %(users)s."
+msgstr ""
+
+#. module: stock_picking_responsible_auto_assign
+#. odoo-python
+#: code:addons/stock_picking_responsible_auto_assign/models/stock_picking_type.py:0
+msgid "%(user)s has not finished %(picking)s in %(minutes)s minutes"
 msgstr ""
 
 #. module: stock_picking_responsible_auto_assign
@@ -101,6 +107,16 @@ msgid "Next Operation Responsible"
 msgstr ""
 
 #. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_notify_user_id
+msgid "Notify To"
+msgstr ""
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_notify_minutes
+msgid "Notify Unfinished After (Minutes)"
+msgstr ""
+
+#. module: stock_picking_responsible_auto_assign
 #: model:ir.model.fields.selection,name:stock_picking_responsible_auto_assign.selection__stock_picking_type__responsible_assign_load__moves
 msgid "Number of lines"
 msgstr ""
@@ -143,6 +159,16 @@ msgid "Reassign Responsible"
 msgstr ""
 
 #. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_release_minutes
+msgid "Release Unstarted After (Minutes)"
+msgstr ""
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking__responsible_released_user_id
+msgid "Released From"
+msgstr ""
+
+#. module: stock_picking_responsible_auto_assign
 #: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_assign_mode
 #: model_terms:ir.ui.view,arch_db:stock_picking_responsible_auto_assign.view_picking_type_form
 msgid "Responsible Assignment"
@@ -151,6 +177,16 @@ msgstr ""
 #. module: stock_picking_responsible_auto_assign
 #: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_user_ids
 msgid "Responsible Pool"
+msgstr ""
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking__responsible_assign_date
+msgid "Responsible Since"
+msgstr ""
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking__responsible_stuck_notified
+msgid "Responsible Stuck Notified"
 msgstr ""
 
 #. module: stock_picking_responsible_auto_assign
@@ -166,8 +202,25 @@ msgid "Same Responsible as Previous Operation"
 msgstr ""
 
 #. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking__responsible_start_date
+msgid "Started by Responsible"
+msgstr ""
+
+#. module: stock_picking_responsible_auto_assign
 #: model:ir.model,name:stock_picking_responsible_auto_assign.model_stock_move
 msgid "Stock Move"
+msgstr ""
+
+#. module: stock_picking_responsible_auto_assign
+#: model:mail.activity.type,name:stock_picking_responsible_auto_assign.mail_activity_type_stuck_transfer
+msgid "Stuck Transfer"
+msgstr ""
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_calendar_id
+msgid ""
+"The minutes to release or notify are counted only within these hours, so "
+"nothing expires overnight. By default, the working hours of the company."
 msgstr ""
 
 #. module: stock_picking_responsible_auto_assign
@@ -189,15 +242,33 @@ msgid ""
 msgstr ""
 
 #. module: stock_picking_responsible_auto_assign
+#: model:ir.actions.server,name:stock_picking_responsible_auto_assign.ir_cron_release_stuck_pickings_ir_actions_server
+msgid "Transfers: release and notify stuck transfers"
+msgstr ""
+
+#. module: stock_picking_responsible_auto_assign
 #: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_res_users__picking_assign_available
 msgid ""
 "Uncheck it when the user is absent: the automatic assignment of transfers "
-"will skip this user until it is checked again."
+"will skip this user until it is checked again, and the transfers the user "
+"did not start yet are handed out to the others."
 msgstr ""
 
 #. module: stock_picking_responsible_auto_assign
 #: model:ir.model,name:stock_picking_responsible_auto_assign.model_res_users
 msgid "User"
+msgstr ""
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking__responsible_released_user_id
+msgid ""
+"User that did not start the transfer in time. The transfer goes to another "
+"user of the pool when there is one available."
+msgstr ""
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_calendar_id
+msgid "Warehouse Working Hours"
 msgstr ""
 
 #. module: stock_picking_responsible_auto_assign
@@ -208,8 +279,41 @@ msgid ""
 msgstr ""
 
 #. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking__responsible_assign_date
+msgid ""
+"When the current responsible received the transfer ready to be processed."
+msgstr ""
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking__responsible_start_date
+msgid ""
+"When the current responsible started working on the transfer, e.g. opened it"
+" in the barcode app, before any line is saved as picked."
+msgstr ""
+
+#. module: stock_picking_responsible_auto_assign
 #: model:ir.model.fields.selection,name:stock_picking_responsible_auto_assign.selection__stock_picking_type__responsible_assign_mode__ready
 msgid "When the transfer is ready"
+msgstr ""
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_notify_user_id
+msgid "Who receives the activity, e.g. the warehouse supervisor."
+msgstr ""
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_release_minutes
+msgid ""
+"Working minutes a user has to start a transfer. After them the transfer is "
+"handed out to another user of the pool as soon as one is free. A transfer "
+"already started is never taken away. 0 means never."
+msgstr ""
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_notify_minutes
+msgid ""
+"Working minutes after which a transfer already started and not finished is "
+"notified, once, with an activity. 0 means never."
 msgstr ""
 
 #. module: stock_picking_responsible_auto_assign

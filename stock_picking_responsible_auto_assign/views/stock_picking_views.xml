@@ -29,6 +29,8 @@
                     widget="many2one_avatar_user"
                 />
                 <field name="picking_progress" optional="hide" />
+                <field name="responsible_assign_date" optional="hide" />
+                <field name="responsible_start_date" optional="hide" />
                 <field
                     name="is_in_progress"
                     optional="hide"

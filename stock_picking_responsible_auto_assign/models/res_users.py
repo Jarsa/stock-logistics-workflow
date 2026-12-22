@@ -10,13 +10,20 @@ class ResUsers(models.Model):
         string="Available for Picking Assignment",
         default=True,
         help="Uncheck it when the user is absent: the automatic assignment of "
-        "transfers will skip this user until it is checked again.",
+        "transfers will skip this user until it is checked again, and the "
+        "transfers the user did not start yet are handed out to the others.",
     )
 
     def write(self, vals):
         res = super().write(vals)
-        if vals.get("picking_assign_available"):
-            self.env["stock.picking.type"].sudo().search(
-                [("responsible_user_ids", "in", self.ids)]
-            )._assign_queued_pickings()
+        if "picking_assign_available" in vals:
+            picking_types = (
+                self.env["stock.picking.type"]
+                .sudo()
+                .search([("responsible_user_ids", "in", self.ids)])
+            )
+            if vals["picking_assign_available"]:
+                picking_types._assign_queued_pickings()
+            else:
+                picking_types._return_user_pickings(self)
         return res

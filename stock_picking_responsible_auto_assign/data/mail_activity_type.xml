@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="mail_activity_type_stuck_transfer" model="mail.activity.type">
+        <field name="name">Stuck Transfer</field>
+        <field name="icon">fa-clock-o</field>
+        <field name="res_model">stock.picking</field>
+        <field name="delay_count">0</field>
+    </record>
+</odoo>
