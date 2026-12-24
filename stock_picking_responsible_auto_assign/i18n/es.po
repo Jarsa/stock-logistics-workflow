@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-27 19:23+0000\n"
+"POT-Creation-Date: 2026-12-22 21:24+0000\n"
 "PO-Revision-Date: 2026-10-27 19:23+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,6 +15,22 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: stock_picking_responsible_auto_assign
+#. odoo-python
+#: code:addons/stock_picking_responsible_auto_assign/models/stock_picking.py:0
+msgid ""
+"%(pickings)s: already in progress, change the responsible by hand if you "
+"really want to take it away from %(users)s."
+msgstr ""
+"%(pickings)s: ya está en proceso, cambie el responsable a mano si de verdad "
+"quiere quitárselo a %(users)s."
+
+#. module: stock_picking_responsible_auto_assign
+#. odoo-python
+#: code:addons/stock_picking_responsible_auto_assign/models/stock_picking_type.py:0
+msgid "%(user)s has not finished %(picking)s in %(minutes)s minutes"
+msgstr "%(user)s no ha terminado %(picking)s en %(minutes)s minutos"
 
 #. module: stock_picking_responsible_auto_assign
 #: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_res_users__picking_assign_available
@@ -39,12 +55,38 @@ msgid "Display Name"
 msgstr "Nombre mostrado"
 
 #. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking__next_picking_id
+msgid ""
+"First chained transfer that follows this one, e.g. the pack of what this "
+"transfer picks."
+msgstr ""
+"Primera transferencia encadenada que sigue a esta, p. ej. el empaque de lo "
+"que esta transferencia recolecta."
+
+#. module: stock_picking_responsible_auto_assign
 #: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_res_users__id
 #: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_move__id
 #: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking__id
 #: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking_type__id
 msgid "ID"
 msgstr "ID"
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking__is_in_progress
+#: model_terms:ir.ui.view,arch_db:stock_picking_responsible_auto_assign.view_picking_internal_search
+msgid "In Progress"
+msgstr "En proceso"
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_user_ids
+msgid ""
+"Internal users that receive the transfers of this operation type "
+"automatically, e.g. warehouse operators restricted to their operation types."
+" The transfer goes to the user with the lowest pending workload."
+msgstr ""
+"Usuarios internos que reciben automáticamente las transferencias de este "
+"tipo de operación, p. ej. almacenistas restringidos a sus tipos de "
+"operación. La transferencia va al usuario con menor carga pendiente."
 
 #. module: stock_picking_responsible_auto_assign
 #: model:ir.model.fields.selection,name:stock_picking_responsible_auto_assign.selection__stock_picking_type__responsible_assign_mode__manual
@@ -63,9 +105,29 @@ msgstr ""
 "Junto con la operación anterior: asigna el responsable cuando la transferencia anterior encadenada (p. ej. recolección antes de empaque) recibe su responsable, para que ambos usuarios se conozcan desde el inicio."
 
 #. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_assign_max_pending
+msgid "Max Pending Transfers per User"
+msgstr "Máximo de transferencias pendientes por usuario"
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking__next_picking_id
+msgid "Next Operation"
+msgstr "Siguiente operación"
+
+#. module: stock_picking_responsible_auto_assign
 #: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking__next_picking_user_id
 msgid "Next Operation Responsible"
 msgstr "Responsable de la siguiente operación"
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_notify_user_id
+msgid "Notify To"
+msgstr "Avisar a"
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_notify_minutes
+msgid "Notify Unfinished After (Minutes)"
+msgstr "Avisar si no se termina en (minutos)"
 
 #. module: stock_picking_responsible_auto_assign
 #: model:ir.model.fields.selection,name:stock_picking_responsible_auto_assign.selection__stock_picking_type__responsible_assign_load__moves
@@ -78,9 +140,19 @@ msgid "Number of transfers"
 msgstr "Número de transferencias"
 
 #. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking__picking_progress
+msgid "Picked lines over the lines of the transfer."
+msgstr "Líneas recolectadas sobre las líneas de la transferencia."
+
+#. module: stock_picking_responsible_auto_assign
 #: model:ir.model,name:stock_picking_responsible_auto_assign.model_stock_picking_type
 msgid "Picking Type"
 msgstr "Tipo de operación"
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking__picking_progress
+msgid "Progress"
+msgstr "Avance"
 
 #. module: stock_picking_responsible_auto_assign
 #: model:ir.model.fields.selection,name:stock_picking_responsible_auto_assign.selection__stock_picking_type__responsible_assign_load__quantity
@@ -88,9 +160,28 @@ msgid "Quantity"
 msgstr "Cantidad"
 
 #. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking__is_in_progress
+msgid ""
+"Ready transfer where the operator already picked some lines (e.g. scanned "
+"them in the barcode app) but did not validate yet."
+msgstr ""
+"Transferencia lista en la que el operador ya recolectó algunas líneas (p. "
+"ej. las escaneó en la app de código de barras) pero todavía no la valida."
+
+#. module: stock_picking_responsible_auto_assign
 #: model:ir.actions.server,name:stock_picking_responsible_auto_assign.action_picking_auto_assign_responsible
 msgid "Reassign Responsible"
 msgstr "Reasignar responsable"
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_release_minutes
+msgid "Release Unstarted After (Minutes)"
+msgstr "Liberar si no se empieza en (minutos)"
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking__responsible_released_user_id
+msgid "Released From"
+msgstr "Liberada de"
 
 #. module: stock_picking_responsible_auto_assign
 #: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_assign_mode
@@ -103,6 +194,25 @@ msgstr "Asignación de responsable"
 msgid "Responsible Pool"
 msgstr "Grupo de responsables"
 
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking__responsible_assign_date
+msgid "Responsible Since"
+msgstr "Responsable desde"
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking__responsible_stuck_notified
+msgid "Responsible Stuck Notified"
+msgstr "Atraso del responsable avisado"
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking__next_picking_user_id
+msgid ""
+"Responsible of the next operation, e.g. who packs what this transfer picks. "
+"Changing it changes the responsible of that transfer."
+msgstr ""
+"Responsable de la siguiente operación, p. ej. quién empaca lo que esta "
+"transferencia recolecta. Al cambiarlo cambia el responsable de esa "
+"transferencia."
 
 #. module: stock_picking_responsible_auto_assign
 #: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_assign_same_user
@@ -110,9 +220,29 @@ msgid "Same Responsible as Previous Operation"
 msgstr "Mismo responsable que la operación anterior"
 
 #. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking__responsible_start_date
+msgid "Started by Responsible"
+msgstr "Empezada por el responsable"
+
+#. module: stock_picking_responsible_auto_assign
 #: model:ir.model,name:stock_picking_responsible_auto_assign.model_stock_move
 msgid "Stock Move"
 msgstr "Movimiento de inventario"
+
+#. module: stock_picking_responsible_auto_assign
+#: model:mail.activity.type,name:stock_picking_responsible_auto_assign.mail_activity_type_stuck_transfer
+msgid "Stuck Transfer"
+msgstr "Transferencia atorada"
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_calendar_id
+msgid ""
+"The minutes to release or notify are counted only within these hours, so "
+"nothing expires overnight. By default, the working hours of the company."
+msgstr ""
+"Los minutos para liberar o avisar solo se cuentan dentro de este horario, "
+"así nada vence durante la noche. Por defecto, el horario laboral de la "
+"empresa."
 
 #. module: stock_picking_responsible_auto_assign
 #: model:ir.model.fields.selection,name:stock_picking_responsible_auto_assign.selection__stock_picking_type__responsible_assign_mode__previous
@@ -123,55 +253,6 @@ msgstr "Junto con la operación anterior"
 #: model:ir.model,name:stock_picking_responsible_auto_assign.model_stock_picking
 msgid "Transfer"
 msgstr "Transferencia"
-
-#. module: stock_picking_responsible_auto_assign
-#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_res_users__picking_assign_available
-msgid ""
-"Uncheck it when the user is absent: the automatic assignment of transfers "
-"will skip this user until it is checked again."
-msgstr ""
-"Desmárquelo cuando el usuario esté ausente: la asignación automática de "
-"transferencias lo omitirá hasta que se vuelva a marcar."
-
-#. module: stock_picking_responsible_auto_assign
-#: model:ir.model,name:stock_picking_responsible_auto_assign.model_res_users
-msgid "User"
-msgstr "Usuario"
-
-#. module: stock_picking_responsible_auto_assign
-#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_user_ids
-msgid ""
-"Internal users that receive the transfers of this operation type "
-"automatically, e.g. warehouse operators restricted to their operation types. "
-"The transfer goes to the user with the lowest pending workload."
-msgstr ""
-"Usuarios internos que reciben automáticamente las transferencias de este "
-"tipo de operación, p. ej. almacenistas restringidos a sus tipos de "
-"operación. La transferencia va al usuario con menor carga pendiente."
-
-#. module: stock_picking_responsible_auto_assign
-#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_assign_load
-msgid ""
-"What is summed over the pending transfers of each user to pick the least "
-"loaded one."
-msgstr ""
-"Lo que se suma sobre las transferencias pendientes de cada usuario para "
-"elegir al menos cargado."
-
-#. module: stock_picking_responsible_auto_assign
-#: model:ir.model.fields.selection,name:stock_picking_responsible_auto_assign.selection__stock_picking_type__responsible_assign_mode__ready
-msgid "When the transfer is ready"
-msgstr "Cuando la transferencia está lista"
-
-#. module: stock_picking_responsible_auto_assign
-#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_assign_load
-msgid "Workload Measure"
-msgstr "Medida de carga de trabajo"
-
-#. module: stock_picking_responsible_auto_assign
-#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_assign_max_pending
-msgid "Max Pending Transfers per User"
-msgstr "Máximo de transferencias pendientes por usuario"
 
 #. module: stock_picking_responsible_auto_assign
 #: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_assign_max_pending
@@ -186,60 +267,98 @@ msgstr ""
 "significa sin límite."
 
 #. module: stock_picking_responsible_auto_assign
-#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking__next_picking_id
-msgid "Next Operation"
-msgstr "Siguiente operación"
+#: model:ir.actions.server,name:stock_picking_responsible_auto_assign.ir_cron_release_stuck_pickings_ir_actions_server
+msgid "Transfers: release and notify stuck transfers"
+msgstr "Transferencias: liberar y avisar transferencias atoradas"
 
 #. module: stock_picking_responsible_auto_assign
-#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking__next_picking_id
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_res_users__picking_assign_available
 msgid ""
-"First chained transfer that follows this one, e.g. the pack of what this "
-"transfer picks."
+"Uncheck it when the user is absent: the automatic assignment of transfers "
+"will skip this user until it is checked again, and the transfers the user "
+"did not start yet are handed out to the others."
 msgstr ""
-"Primera transferencia encadenada que sigue a esta, p. ej. el empaque de lo "
-"que esta transferencia recolecta."
+"Desmárquelo cuando el usuario esté ausente: la asignación automática de "
+"transferencias lo omitirá hasta que se vuelva a marcar, y las transferencias"
+" que todavía no empezó se reparten entre los demás."
 
 #. module: stock_picking_responsible_auto_assign
-#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking__next_picking_user_id
+#: model:ir.model,name:stock_picking_responsible_auto_assign.model_res_users
+msgid "User"
+msgstr "Usuario"
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking__responsible_released_user_id
 msgid ""
-"Responsible of the next operation, e.g. who packs what this transfer picks. "
-"Changing it changes the responsible of that transfer."
+"User that did not start the transfer in time. The transfer goes to another "
+"user of the pool when there is one available."
 msgstr ""
-"Responsable de la siguiente operación, p. ej. quién empaca lo que esta "
-"transferencia recolecta. Al cambiarlo cambia el responsable de esa "
-"transferencia."
+"Usuario que no empezó la transferencia a tiempo. La transferencia pasa a "
+"otro usuario del grupo cuando hay uno disponible."
 
 #. module: stock_picking_responsible_auto_assign
-#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking__picking_progress
-msgid "Progress"
-msgstr "Avance"
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_calendar_id
+msgid "Warehouse Working Hours"
+msgstr "Horario del almacén"
 
 #. module: stock_picking_responsible_auto_assign
-#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking__picking_progress
-msgid "Picked lines over the lines of the transfer."
-msgstr "Líneas recolectadas sobre las líneas de la transferencia."
-
-#. module: stock_picking_responsible_auto_assign
-#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking__is_in_progress
-#: model_terms:ir.ui.view,arch_db:stock_picking_responsible_auto_assign.view_picking_internal_search
-msgid "In Progress"
-msgstr "En proceso"
-
-#. module: stock_picking_responsible_auto_assign
-#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking__is_in_progress
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_assign_load
 msgid ""
-"Ready transfer where the operator already picked some lines (e.g. scanned "
-"them in the barcode app) but did not validate yet."
+"What is summed over the pending transfers of each user to pick the least "
+"loaded one."
 msgstr ""
-"Transferencia lista en la que el operador ya recolectó algunas líneas (p. "
-"ej. las escaneó en la app de código de barras) pero todavía no la valida."
+"Lo que se suma sobre las transferencias pendientes de cada usuario para "
+"elegir al menos cargado."
 
 #. module: stock_picking_responsible_auto_assign
-#. odoo-python
-#: code:addons/stock_picking_responsible_auto_assign/models/stock_picking.py:0
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking__responsible_assign_date
 msgid ""
-"%(pickings)s: already in progress, change the responsible by hand if you "
-"really want to take it away from %(users)s."
+"When the current responsible received the transfer ready to be processed."
 msgstr ""
-"%(pickings)s: ya está en proceso, cambie el responsable a mano si de verdad "
-"quiere quitárselo a %(users)s."
+"Cuándo recibió el responsable actual la transferencia lista para procesarse."
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking__responsible_start_date
+msgid ""
+"When the current responsible started working on the transfer, e.g. opened it"
+" in the barcode app, before any line is saved as picked."
+msgstr ""
+"Cuándo empezó el responsable actual a trabajar la transferencia, p. ej. al "
+"abrirla en la app de código de barras, antes de que se guarde alguna línea "
+"recolectada."
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields.selection,name:stock_picking_responsible_auto_assign.selection__stock_picking_type__responsible_assign_mode__ready
+msgid "When the transfer is ready"
+msgstr "Cuando la transferencia está lista"
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_notify_user_id
+msgid "Who receives the activity, e.g. the warehouse supervisor."
+msgstr "Quién recibe la actividad, p. ej. el líder de almacén."
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_release_minutes
+msgid ""
+"Working minutes a user has to start a transfer. After them the transfer is "
+"handed out to another user of the pool as soon as one is free. A transfer "
+"already started is never taken away. 0 means never."
+msgstr ""
+"Minutos laborales que tiene un usuario para empezar una transferencia. "
+"Después, la transferencia se entrega a otro usuario del grupo en cuanto haya"
+" uno libre. Una transferencia ya empezada nunca se quita. 0 significa nunca."
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,help:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_notify_minutes
+msgid ""
+"Working minutes after which a transfer already started and not finished is "
+"notified, once, with an activity. 0 means never."
+msgstr ""
+"Minutos laborales después de los cuales se avisa, una sola vez y con una "
+"actividad, de una transferencia ya empezada y sin terminar. 0 significa "
+"nunca."
+
+#. module: stock_picking_responsible_auto_assign
+#: model:ir.model.fields,field_description:stock_picking_responsible_auto_assign.field_stock_picking_type__responsible_assign_load
+msgid "Workload Measure"
+msgstr "Medida de carga de trabajo"

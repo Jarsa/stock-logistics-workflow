@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="ir_cron_release_stuck_pickings" model="ir.cron">
+        <field name="name">Transfers: release and notify stuck transfers</field>
+        <field name="model_id" ref="stock.model_stock_picking_type" />
+        <field name="state">code</field>
+        <field name="code">model._cron_release_stuck_pickings()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+    </record>
+</odoo>

@@ -25,6 +25,23 @@
                         name="responsible_assign_max_pending"
                         invisible="responsible_assign_mode != 'ready'"
                     />
+                    <field
+                        name="responsible_release_minutes"
+                        invisible="responsible_assign_mode != 'ready' or not responsible_assign_max_pending"
+                    />
+                    <field
+                        name="responsible_notify_minutes"
+                        invisible="responsible_assign_mode != 'ready' or not responsible_assign_max_pending"
+                    />
+                    <field
+                        name="responsible_notify_user_id"
+                        invisible="responsible_assign_mode != 'ready' or not responsible_assign_max_pending or not responsible_notify_minutes"
+                        required="responsible_assign_mode == 'ready' and responsible_assign_max_pending and responsible_notify_minutes"
+                    />
+                    <field
+                        name="responsible_calendar_id"
+                        invisible="responsible_assign_mode != 'ready' or not responsible_assign_max_pending or (not responsible_release_minutes and not responsible_notify_minutes)"
+                    />
                 </group>
             </group>
         </field>
